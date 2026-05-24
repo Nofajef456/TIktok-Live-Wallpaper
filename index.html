@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Turn any TikTok video into a beautiful, smooth live wallpaper for your lock screen and home screen. High-performance, battery-friendly, and 100% free.">
+    <meta name="keywords" content="TikTok Live Wallpaper, TikTok wallpaper, live wallpaper, Android live wallpaper, iOS live wallpaper, custom screen background">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tiktoklivewallpaper.com/">
+    <meta property="og:title" content="TikTok Live Wallpaper - Best Live Wallpapers for Android & iOS">
+    <meta property="og:description" content="Convert your favorite TikTok trends and videos into smooth 60FPS live wallpapers. Simple, battery-efficient, and water-mark free.">
+    <meta property="og:image" content="assets/preview-banner.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://tiktoklivewallpaper.com/">
+    <meta property="twitter:title" content="TikTok Live Wallpaper - Best Live Wallpapers for Android & iOS">
+    <meta property="twitter:description" content="Convert your favorite TikTok trends and videos into smooth 60FPS live wallpapers. Simple, battery-efficient, and water-mark free.">
+    <meta property="twitter:image" content="assets/preview-banner.jpg">
+
+    <title>TikTok Live Wallpaper - Best Live Wallpapers for Android & iOS</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Favicon (Inline SVG) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff0050' stroke-width='2'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Particle Background Canvas -->
+    <canvas id="bg-particles-canvas"></canvas>
+
+    <!-- Header / Navigation -->
+    <header class="main-header" id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo-container" id="logo-link">
+                <div class="logo-icon-wrapper">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                    </svg>
+                </div>
+                <span class="logo-text">TIKTOK <span class="logo-highlight">LIVE</span></span>
+            </a>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button class="menu-toggle" id="menu-toggle-btn" aria-label="Toggle menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+
+            <!-- Navigation Links -->
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="#features" class="nav-link">Features</a></li>
+                    <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                    <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                    <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                    <li class="nav-cta-li"><a href="#download" class="btn btn-primary btn-sm nav-cta-btn">Download Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero">
+            <div class="hero-glow-blob-1"></div>
+            <div class="hero-glow-blob-2"></div>
+            
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="badge-new-release">
+                        <span class="badge-pulse"></span>
+                        <span class="badge-text">v2.4 Out Now — Smooth 60FPS Support</span>
+                    </div>
+                    
+                    <h1 class="hero-title">
+                        Make Your Screen <br>
+                        <span class="glow-text">Come Alive</span>
+                    </h1>
+                    
+                    <p class="hero-subtitle">
+                        Turn your favorite TikTok trends, loops, and aesthetics into stunning, battery-efficient live wallpapers for your Home & Lock Screen.
+                    </p>
+                    
+                    <div class="hero-cta-group" id="download">
+                        <!-- App Store Badge -->
+                        <a href="https://apple.com" target="_blank" class="download-badge" aria-label="Download on the App Store">
+                            <svg viewBox="0 0 135 40" fill="currentColor" class="badge-svg">
+                                <path d="M12.5,23.3 C12.5,18.8 16.2,16.5 16.4,16.4 C14.3,13.3 11,12.9 9.8,12.8 C6.9,12.5 4.1,14.5 2.6,14.5 C1.1,14.5 -1.2,12.9 -3.6,12.9 C-6.8,12.9 -9.7,14.7 -11.3,17.5 C-14.6,23.2 -12.1,31.7 -9,36.2 C-7.5,38.4 -5.7,40.8 -3.3,40.7 C-1,40.6 -0.1,39.2 2.7,39.2 C5.5,39.2 6.3,40.7 8.6,40.7 C11.1,40.7 12.7,38.5 14.2,36.3 C15.9,33.8 16.6,31.3 16.7,31.2 C16.6,31.1 12.5,29.5 12.5,23.3 Z M8.1,7.2 C9.3,5.7 10.1,3.6 9.9,1.5 C8.1,1.6 5.9,2.7 4.6,4.2 C3.5,5.5 2.5,7.7 2.8,9.7 C4.8,9.9 6.9,8.7 8.1,7.2 Z" transform="translate(25 -2)" />
+                                <text x="44" y="16" font-family="'Inter', sans-serif" font-weight="500" font-size="7.5" fill="#fff" letter-spacing="0.2">Download on the</text>
+                                <text x="44" y="30" font-family="'Outfit', sans-serif" font-weight="700" font-size="14.5" fill="#fff">App Store</text>
+                            </svg>
+                        </a>
+                        
+                        <!-- Google Play Badge -->
+                        <a href="https://play.google.com" target="_blank" class="download-badge" aria-label="Get it on Google Play">
+                            <svg viewBox="0 0 135 40" fill="currentColor" class="badge-svg">
+                                <path d="M7.7,2.2 L21.6,16.1 L25.4,12.3 C26.2,11.5 26.2,10.2 25.4,9.4 L10.6,0.6 C9.4,-0.1 7.7,0.7 7.7,2.2 Z M1.5,1.5 C0.7,2.3 0.2,3.6 0.2,5.2 L0.2,34.8 C0.2,36.4 0.7,37.7 1.5,38.5 L19.4,20.6 L1.5,1.5 Z M21.6,23.9 L7.7,37.8 C7.7,39.3 9.4,40.1 10.6,39.4 L25.4,30.6 C26.2,29.8 26.2,28.5 25.4,27.7 L21.6,23.9 Z M22.7,21.7 L28.9,25.3 C30.6,26.3 30.6,28.7 28.9,29.7 L22.7,33.3 L20.5,31.1" transform="translate(10 -8)" />
+                                <text x="44" y="16" font-family="'Inter', sans-serif" font-weight="500" font-size="7.5" fill="#fff" letter-spacing="0.2">GET IT ON</text>
+                                <text x="44" y="30" font-family="'Outfit', sans-serif" font-weight="700" font-size="14.5" fill="#fff">Google Play</text>
+                            </svg>
+                        </a>
+                    </div>
+                    
+                    <!-- Trust Signals -->
+                    <div class="hero-trust-signals">
+                        <div class="trust-item">
+                            <span class="trust-number">10M+</span>
+                            <span class="trust-label">Active Downloads</span>
+                        </div>
+                        <div class="trust-divider"></div>
+                        <div class="trust-item">
+                            <span class="trust-number">4.8 ★</span>
+                            <span class="trust-label">User Rating (180k reviews)</span>
+                        </div>
+                        <div class="trust-divider"></div>
+                        <div class="trust-item">
+                            <span class="trust-number">60 FPS</span>
+                            <span class="trust-label">Ultra-Smooth Display</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Interactive Phone Mockup Simulator -->
+                <div class="hero-simulator">
+                    <div class="phone-mockup-wrapper">
+                        <!-- Phone Bezel -->
+                        <div class="phone-bezel">
+                            <div class="phone-speaker"></div>
+                            <div class="phone-camera-island"></div>
+                            <!-- Phone Screen -->
+                            <div class="phone-screen">
+                                <canvas id="wallpaper-simulator-canvas"></canvas>
+                                <!-- Interactive UI Overlay (Simulates Lock Screen & Widget) -->
+                                <div class="simulator-ui-overlay">
+                                    <div class="lock-screen-header">
+                                        <div class="lock-time" id="lock-time-display">17:06</div>
+                                        <div class="lock-date">Sunday, May 24</div>
+                                    </div>
+                                    
+                                    <div class="wallpaper-info-card">
+                                        <div class="creator-avatar">
+                                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff0050'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V18h14v-1.5c0-2.33-4.67-3.5-7-3.5z' fill='white'/%3E%3C/svg%3E" alt="Creator Avatar">
+                                        </div>
+                                        <div class="creator-details">
+                                            <span class="wallpaper-tag">Wallpaper Live</span>
+                                            <span class="creator-name">@synthwave_vibes</span>
+                                        </div>
+                                        <div class="heart-icon-wrapper animate-pulse">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="neon-heart-icon">
+                                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Interactive screen tapping hint -->
+                                    <div class="tap-hint">
+                                        <span class="tap-dot"></span>
+                                        <span>Tap wallpaper to interact</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Interactive Vibe Selector Control -->
+                    <div class="theme-selector-panel">
+                        <span class="panel-title">Choose Your Live Theme:</span>
+                        <div class="theme-buttons">
+                            <button class="theme-btn active" data-theme="synthwave" style="--btn-color: #ff007f">Synthwave</button>
+                            <button class="theme-btn" data-theme="matrix" style="--btn-color: #00f2fe">Cyber Punk</button>
+                            <button class="theme-btn" data-theme="aurora" style="--btn-color: #00ff87">Neon Aurora</button>
+                            <button class="theme-btn" data-theme="sunset" style="--btn-color: #ff8c00">Cosmic Sun</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-wave-divider">
+                <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,57.05,18.3,84.62,24.07,150,37.82,235.82,72.38,321.39,56.44Z" class="shape-fill"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Stats Scrolling Banner -->
+        <section class="scrolling-banner">
+            <div class="banner-track">
+                <div class="banner-content">
+                    <span>⚡ 60FPS FLUID MOTION</span>
+                    <span>•</span>
+                    <span>🔋 BATTERY CONSERVING</span>
+                    <span>•</span>
+                    <span>🔥 10M+ DOWNLOADS</span>
+                    <span>•</span>
+                    <span>🛡️ WATERMARK-FREE OPTION</span>
+                    <span>•</span>
+                    <span>🌟 4.8 RATING</span>
+                    <span>•</span>
+                    <span>📱 DUAL HOME & LOCK SCREEN</span>
+                    <span>•</span>
+                    <span>⚡ 60FPS FLUID MOTION</span>
+                    <span>•</span>
+                    <span>🔋 BATTERY CONSERVING</span>
+                    <span>•</span>
+                    <span>🔥 10M+ DOWNLOADS</span>
+                    <span>•</span>
+                    <span>🛡️ WATERMARK-FREE OPTION</span>
+                    <span>•</span>
+                    <span>🌟 4.8 RATING</span>
+                    <span>•</span>
+                    <span>📱 DUAL HOME & LOCK SCREEN</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Extreme Customization</span>
+                    <h2 class="section-title">Packed with Pro Features</h2>
+                    <p class="section-desc">Experience the most powerful engine for live video wallpaper rendering. Lightweight, responsive, and stunningly vibrant.</p>
+                </div>
+                
+                <div class="features-grid">
+                    <!-- Feature 1 -->
+                    <div class="feature-card scroll-reveal" style="--accent-glow: rgba(255, 0, 80, 0.4)">
+                        <div class="feature-icon-wrapper" style="--icon-color: #ff0050">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feature-icon">
+                                <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card-title">Trending TikTok Wallpapers</h3>
+                        <p class="feature-card-text">Directly search or copy video URLs from TikTok. Turn the latest challenges, anime visuals, and music loops into your layout.</p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="feature-card scroll-reveal" style="--accent-glow: rgba(0, 242, 254, 0.4)">
+                        <div class="feature-icon-wrapper" style="--icon-color: #00f2fe">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feature-icon">
+                                <path d="M13 2L3 14h9l-1 8 10-8h-9l1-8z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card-title">Smooth 60FPS Performance</h3>
+                        <p class="feature-card-text">Optimized rendering engine runs wallpapers smoothly without stutter, matching your high-refresh rate displays up to 120Hz.</p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="feature-card scroll-reveal" style="--accent-glow: rgba(176, 38, 255, 0.4)">
+                        <div class="feature-icon-wrapper" style="--icon-color: #b026ff">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feature-icon">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card-title">Lock & Home Screen Support</h3>
+                        <p class="feature-card-text">Configure separate wallpapers for lock and home screen, or sync both simultaneously with one single click.</p>
+                    </div>
+
+                    <!-- Feature 4 -->
+                    <div class="feature-card scroll-reveal" style="--accent-glow: rgba(255, 0, 127, 0.4)">
+                        <div class="feature-icon-wrapper" style="--icon-color: #ff007f">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feature-icon">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card-title">Auto-Sync TikTok Favorites</h3>
+                        <p class="feature-card-text">Securely connect your account to automatically sync your public favorited/liked videos directly into the wallpaper dashboard.</p>
+                    </div>
+
+                    <!-- Feature 5 -->
+                    <div class="feature-card scroll-reveal" style="--accent-glow: rgba(0, 255, 135, 0.4)">
+                        <div class="feature-icon-wrapper" style="--icon-color: #00ff87">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feature-icon">
+                                <line x1="4" y1="21" x2="4" y2="14"></line>
+                                <line x1="4" y1="10" x2="4" y2="3"></line>
+                                <line x1="12" y1="21" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12" y2="3"></line>
+                                <line x1="20" y1="21" x2="20" y2="16"></line>
+                                <line x1="20" y1="12" x2="20" y2="3"></line>
+                                <circle cx="4" cy="12" r="2"></circle>
+                                <circle cx="12" cy="10" r="2"></circle>
+                                <circle cx="20" cy="14" r="2"></circle>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card-title">Speed & Playback Effects</h3>
+                        <p class="feature-card-text">Fine-tune wallpaper playback speeds, adjust audio levels (or mute completely), and apply aesthetic filters and loop styles.</p>
+                    </div>
+
+                    <!-- Feature 6 -->
+                    <div class="feature-card scroll-reveal" style="--accent-glow: rgba(255, 140, 0, 0.4)">
+                        <div class="feature-icon-wrapper" style="--icon-color: #ff8c00">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="feature-icon">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card-title">No Watermark & Battery Efficient</h3>
+                        <p class="feature-card-text">Download clean, watermark-free clips. Our engine pauses background tasks instantly whenever your screen turns off or another app is full screen.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works-section" id="how-it-works">
+            <div class="how-glow-blob"></div>
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Zero Hassle</span>
+                    <h2 class="section-title">Start Customizing In Seconds</h2>
+                    <p class="section-desc">Setting up your live wallpaper is as easy as scrolling your feed. No technical knowledge required.</p>
+                </div>
+                
+                <div class="steps-container">
+                    <div class="step-progress-line"></div>
+                    
+                    <!-- Step 1 -->
+                    <div class="step-item scroll-reveal">
+                        <div class="step-badge">1</div>
+                        <div class="step-content">
+                            <h3 class="step-title">Find a TikTok Video</h3>
+                            <p class="step-text">Open TikTok and find a video you absolutely love. Tap the share button and select <strong>"Copy Link"</strong>.</p>
+                            <div class="step-illustration">
+                                <div class="step-app-ui">
+                                    <div class="mock-tiktok-icon">🎵</div>
+                                    <div class="mock-share-btn">Share ➔</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="step-item scroll-reveal">
+                        <div class="step-badge">2</div>
+                        <div class="step-content">
+                            <h3 class="step-title">Paste & Customize</h3>
+                            <p class="step-text">Open the TikTok Live Wallpaper app. The copied link will auto-paste. Pick a speed, crop the view, and turn on watermark removal.</p>
+                            <div class="step-illustration">
+                                <div class="step-app-ui">
+                                    <div class="mock-input-field">[ https://tiktok.com/v/12837... ]</div>
+                                    <div class="mock-option-checkbox">✓ Watermark Off</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="step-item scroll-reveal">
+                        <div class="step-badge">3</div>
+                        <div class="step-content">
+                            <h3 class="step-title">Apply to Screen</h3>
+                            <p class="step-text">Click <strong>"Set Wallpaper"</strong>. Select Home Screen, Lock Screen, or both. Enjoy your lively phone setup instantly!</p>
+                            <div class="step-illustration">
+                                <div class="step-app-ui">
+                                    <div class="mock-primary-btn">⚡ Set Wallpaper ⚡</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wallpaper Gallery Section -->
+        <section class="gallery-section" id="gallery">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Trending Visuals</span>
+                    <h2 class="section-title">Trending Wallpaper Themes</h2>
+                    <p class="section-desc">Take a look at how popular categories style up. Hover or tap each device preview to run the live wallpaper simulator.</p>
+                </div>
+
+                <div class="gallery-filter">
+                    <button class="gallery-filter-btn active" data-filter="all">All Trends</button>
+                    <button class="gallery-filter-btn" data-filter="anime">Anime</button>
+                    <button class="gallery-filter-btn" data-filter="synthwave">Synthwave</button>
+                    <button class="gallery-filter-btn" data-filter="lofi">Lo-Fi Loops</button>
+                    <button class="gallery-filter-btn" data-filter="nature">Abstract / Nature</button>
+                </div>
+
+                <div class="gallery-grid">
+                    <!-- Gallery Item 1 -->
+                    <div class="gallery-card scroll-reveal" data-category="anime">
+                        <div class="gallery-phone">
+                            <div class="gallery-screen-inner">
+                                <canvas class="gallery-item-canvas" data-style="cyber-neon"></canvas>
+                                <div class="gallery-meta">
+                                    <span class="meta-tag">Anime</span>
+                                    <span class="meta-creator">@cyber_neko</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 2 -->
+                    <div class="gallery-card scroll-reveal" data-category="synthwave">
+                        <div class="gallery-phone">
+                            <div class="gallery-screen-inner">
+                                <canvas class="gallery-item-canvas" data-style="sunset-grid"></canvas>
+                                <div class="gallery-meta">
+                                    <span class="meta-tag">Synthwave</span>
+                                    <span class="meta-creator">@retro_run</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 3 -->
+                    <div class="gallery-card scroll-reveal" data-category="lofi">
+                        <div class="gallery-phone">
+                            <div class="gallery-screen-inner">
+                                <canvas class="gallery-item-canvas" data-style="purple-dust"></canvas>
+                                <div class="gallery-meta">
+                                    <span class="meta-tag">Lo-Fi Loops</span>
+                                    <span class="meta-creator">@lofi_studios</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 4 -->
+                    <div class="gallery-card scroll-reveal" data-category="nature">
+                        <div class="gallery-phone">
+                            <div class="gallery-screen-inner">
+                                <canvas class="gallery-item-canvas" data-style="aurora-borealis"></canvas>
+                                <div class="gallery-meta">
+                                    <span class="meta-tag">Nature</span>
+                                    <span class="meta-creator">@earth_glow</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 5 -->
+                    <div class="gallery-card scroll-reveal" data-category="synthwave">
+                        <div class="gallery-phone">
+                            <div class="gallery-screen-inner">
+                                <canvas class="gallery-item-canvas" data-style="laser-wave"></canvas>
+                                <div class="gallery-meta">
+                                    <span class="meta-tag">Synthwave</span>
+                                    <span class="meta-creator">@grid_rider</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 6 -->
+                    <div class="gallery-card scroll-reveal" data-category="anime">
+                        <div class="gallery-phone">
+                            <div class="gallery-screen-inner">
+                                <canvas class="gallery-item-canvas" data-style="cosmic-pink"></canvas>
+                                <div class="gallery-meta">
+                                    <span class="meta-tag">Anime</span>
+                                    <span class="meta-creator">@tokyo_pixel</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials-section" id="testimonials">
+            <div class="testi-glow-blob"></div>
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">User Satisfaction</span>
+                    <h2 class="section-title">What Our Creators Say</h2>
+                    <p class="section-desc">Over 10 Million downloads worldwide. See why customized aesthetics prefer our rendering engine.</p>
+                </div>
+
+                <div class="testimonials-grid">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card scroll-reveal">
+                        <div class="testi-header">
+                            <div class="testi-avatar-wrapper">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff0050'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V18h14v-1.5c0-2.33-4.67-3.5-7-3.5z' fill='white'/%3E%3C/svg%3E" alt="Chloe R.">
+                            </div>
+                            <div class="testi-user-info">
+                                <span class="testi-name">Chloe R.</span>
+                                <span class="testi-username">@chloes_aesthetic</span>
+                            </div>
+                            <div class="testi-rating">★★★★★</div>
+                        </div>
+                        <p class="testi-text">"Omg, I've been looking for something like this forever! I turned all my favorite lo-fi compilation loops into my lock screen. Super fluid, 60fps makes it look like it's built-in!"</p>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-card scroll-reveal">
+                        <div class="testi-header">
+                            <div class="testi-avatar-wrapper">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300f2fe'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V18h14v-1.5c0-2.33-4.67-3.5-7-3.5z' fill='white'/%3E%3C/svg%3E" alt="Marcus V.">
+                            </div>
+                            <div class="testi-user-info">
+                                <span class="testi-name">Marcus V.</span>
+                                <span class="testi-username">@synth_boy</span>
+                            </div>
+                            <div class="testi-rating">★★★★★</div>
+                        </div>
+                        <p class="testi-text">"Surprisingly light on battery. Usually, live wallpapers kill my phone in a couple of hours, but this app pauses as soon as my screen turns off. Highly recommend for synthwave layouts!"</p>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-card scroll-reveal">
+                        <div class="testi-header">
+                            <div class="testi-avatar-wrapper">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23b026ff'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V18h14v-1.5c0-2.33-4.67-3.5-7-3.5z' fill='white'/%3E%3C/svg%3E" alt="Anya K.">
+                            </div>
+                            <div class="testi-user-info">
+                                <span class="testi-name">Anya K.</span>
+                                <span class="testi-username">@otaku_living</span>
+                            </div>
+                            <div class="testi-rating">★★★★★</div>
+                        </div>
+                        <p class="testi-text">"No watermarks is a total game changer. The video stays clean and doesn't clutter my widget configuration. I linked it to my TikTok favorites and I can swap screens instantly."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section" id="faq">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Got Questions?</span>
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <p class="section-desc">Everything you need to know about setting up, customize presets, and managing battery safety.</p>
+                </div>
+
+                <div class="faq-container">
+                    <!-- FAQ Item 1 -->
+                    <div class="faq-item scroll-reveal">
+                        <button class="faq-question-btn" aria-expanded="false">
+                            <span class="faq-title">Will it drain my phone battery?</span>
+                            <span class="faq-icon-arrow">
+                                <svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 1l6 6 6-6" />
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="faq-answer-panel">
+                            <div class="faq-answer-content">
+                                <p>No! Our custom renderer uses native wallpaper protocols. The wallpaper only plays when your home screen or lock screen is actively visible. The moment you open an app full screen, game, or turn off the screen, playback pauses entirely, consuming 0% CPU/GPU overhead.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 2 -->
+                    <div class="faq-item scroll-reveal">
+                        <button class="faq-question-btn" aria-expanded="false">
+                            <span class="faq-title">Does this work on both iOS and Android?</span>
+                            <span class="faq-icon-arrow">
+                                <svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 1l6 6 6-6" />
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="faq-answer-panel">
+                            <div class="faq-answer-content">
+                                <p>Yes! TikTok Live Wallpaper is compatible with Android 8.0+ (supporting custom lock and home screen layouts) and iOS 16+ (supporting Lock Screen dynamic video live photo renders). Feature sets may vary slightly depending on operating system restrictions.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 3 -->
+                    <div class="faq-item scroll-reveal">
+                        <button class="faq-question-btn" aria-expanded="false">
+                            <span class="faq-title">How do I remove the watermark from the videos?</span>
+                            <span class="faq-icon-arrow">
+                                <svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 1l6 6 6-6" />
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="faq-answer-panel">
+                            <div class="faq-answer-content">
+                                <p>When processing a TikTok video link inside our app, simply toggle the "Remove Watermark" options before downloading. The app automatically fetches the clean source version of the clip to give you a perfect background without TikTok overlay tags.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 4 -->
+                    <div class="faq-item scroll-reveal">
+                        <button class="faq-question-btn" aria-expanded="false">
+                            <span class="faq-title">Is it free to use?</span>
+                            <span class="faq-icon-arrow">
+                                <svg width="14" height="8" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 1l6 6 6-6" />
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="faq-answer-panel">
+                            <div class="faq-answer-content">
+                                <p>Yes, all basic wallpaper download and application features are 100% free with minimal, non-intrusive ads. We offer a premium subscription to remove ads, unlock 120Hz high-fidelity renders, and customize playlists for periodic wallpaper rotations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA Section -->
+        <section class="final-cta-section">
+            <div class="cta-glow-bg"></div>
+            <div class="container">
+                <div class="cta-box scroll-reveal">
+                    <h2 class="cta-title">Ready To Level Up Your Screen?</h2>
+                    <p class="cta-text">Get TikTok Live Wallpaper for free today and customize your screen with the trends you love.</p>
+                    
+                    <div class="cta-buttons">
+                        <a href="https://apple.com" target="_blank" class="download-badge" aria-label="Download on the App Store">
+                            <svg viewBox="0 0 135 40" fill="currentColor" class="badge-svg">
+                                <path d="M12.5,23.3 C12.5,18.8 16.2,16.5 16.4,16.4 C14.3,13.3 11,12.9 9.8,12.8 C6.9,12.5 4.1,14.5 2.6,14.5 C1.1,14.5 -1.2,12.9 -3.6,12.9 C-6.8,12.9 -9.7,14.7 -11.3,17.5 C-14.6,23.2 -12.1,31.7 -9,36.2 C-7.5,38.4 -5.7,40.8 -3.3,40.7 C-1,40.6 -0.1,39.2 2.7,39.2 C5.5,39.2 6.3,40.7 8.6,40.7 C11.1,40.7 12.7,38.5 14.2,36.3 C15.9,33.8 16.6,31.3 16.7,31.2 C16.6,31.1 12.5,29.5 12.5,23.3 Z M8.1,7.2 C9.3,5.7 10.1,3.6 9.9,1.5 C8.1,1.6 5.9,2.7 4.6,4.2 C3.5,5.5 2.5,7.7 2.8,9.7 C4.8,9.9 6.9,8.7 8.1,7.2 Z" transform="translate(25 -2)" />
+                                <text x="44" y="16" font-family="'Inter', sans-serif" font-weight="500" font-size="7.5" fill="#fff" letter-spacing="0.2">Download on the</text>
+                                <text x="44" y="30" font-family="'Outfit', sans-serif" font-weight="700" font-size="14.5" fill="#fff">App Store</text>
+                            </svg>
+                        </a>
+                        
+                        <a href="https://play.google.com" target="_blank" class="download-badge" aria-label="Get it on Google Play">
+                            <svg viewBox="0 0 135 40" fill="currentColor" class="badge-svg">
+                                <path d="M7.7,2.2 L21.6,16.1 L25.4,12.3 C26.2,11.5 26.2,10.2 25.4,9.4 L10.6,0.6 C9.4,-0.1 7.7,0.7 7.7,2.2 Z M1.5,1.5 C0.7,2.3 0.2,3.6 0.2,5.2 L0.2,34.8 C0.2,36.4 0.7,37.7 1.5,38.5 L19.4,20.6 L1.5,1.5 Z M21.6,23.9 L7.7,37.8 C7.7,39.3 9.4,40.1 10.6,39.4 L25.4,30.6 C26.2,29.8 26.2,28.5 25.4,27.7 L21.6,23.9 Z M22.7,21.7 L28.9,25.3 C30.6,26.3 30.6,28.7 28.9,29.7 L22.7,33.3 L20.5,31.1" transform="translate(10 -8)" />
+                                <text x="44" y="16" font-family="'Inter', sans-serif" font-weight="500" font-size="7.5" fill="#fff" letter-spacing="0.2">GET IT ON</text>
+                                <text x="44" y="30" font-family="'Outfit', sans-serif" font-weight="700" font-size="14.5" fill="#fff">Google Play</text>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo-container">
+                    <div class="logo-icon-wrapper">
+                        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <span class="logo-text">TIKTOK <span class="logo-highlight">LIVE</span></span>
+                </a>
+                <p class="footer-tagline">Make your screen dynamic, sleek, and uniquely yours.</p>
+            </div>
+            
+            <div class="footer-links-grid">
+                <div class="footer-col">
+                    <h4 class="footer-col-title">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#gallery">Theme Gallery</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-col-title">Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Settings</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4 class="footer-col-title">Contact</h4>
+                    <ul class="footer-links">
+                        <li><a href="mailto:support@tiktoklivewallpaper.com">support@tiktoklivewallpaper.com</a></li>
+                        <li><a href="#">Submit Theme Request</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p class="footer-copy">&copy; 2026 TikTok Live Wallpaper. All rights reserved.</p>
+            <p class="footer-disclaimer"><strong>Disclaimer:</strong> This application is an independent wallpaper customizer utility. It is not affiliated, associated, authorized, endorsed by, or in any way officially connected with TikTok Inc., ByteDance Ltd., or any of their subsidiaries or affiliates. The name "TikTok" is a registered trademark of ByteDance Ltd.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Mobile Download Button -->
+    <div class="floating-cta-mobile" id="floating-cta">
+        <a href="#download" class="floating-btn">
+            <svg class="floating-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            <span>Download Now</span>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
